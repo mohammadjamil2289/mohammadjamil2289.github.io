@@ -115,7 +115,7 @@
     height: 100%;
   }
 
-  /* View 2: Dedicated Skills & Specs Terminal (Separate from Game Nodes) */
+  /* View 2: Dedicated Skills & Specs Terminal */
   #skills-view {
     display: none;
     width: 100%;
@@ -301,6 +301,17 @@
     line-height: 1.5;
   }
 
+  .collab-note {
+    font-size: 18px;
+    color: #b8ffb8;
+    border-left: 3px solid var(--fg);
+    padding-left: 10px;
+    margin: 10px 0;
+    background: rgba(51, 255, 51, 0.05);
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
   .tag-list {
     display: flex;
     flex-wrap: wrap;
@@ -358,10 +369,7 @@
             <button class="modal-close" onclick="closeModal()">[X]</button>
           </div>
           <div class="modal-body" id="modal-content"></div>
-          <div class="modal-footer">
-            <a href="https://www.linkedin.com/in/mohammad-jamil-558bba34a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn">LINKEDIN &gt;</a>
-            <a id="modal-repo-link" href="https://github.com/mohammadjamil2289" target="_blank" class="btn">GITHUB REPO &gt;</a>
-          </div>
+          <div class="modal-footer" id="modal-footer-links"></div>
         </div>
       </div>
     </div>
@@ -377,48 +385,48 @@
         <div class="skill-card">
           <h4>HARDWARE &amp; DIGITAL DESIGN</h4>
           <div class="skill-row">
-            <div class="skill-label"><span>Verilog HDL</span><span>[90%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+            <div class="skill-label"><span>Digital Logic &amp; TTL ICs</span><span>[78%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-label"><span>Computer Architecture / MIPS</span><span>[88%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+            <div class="skill-label"><span>Verilog HDL</span><span>[72%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-label"><span>Digital Logic &amp; TTL ICs</span><span>[92%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+            <div class="skill-label"><span>Single-Cycle CPU Architecture</span><span>[68%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
           </div>
         </div>
 
         <div class="skill-card">
           <h4>PROGRAMMING &amp; EMBEDDED</h4>
           <div class="skill-row">
-            <div class="skill-label"><span>Embedded C / ESP32</span><span>[90%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+            <div class="skill-label"><span>C++ &amp; Data Structures (DSA)</span><span>[76%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-label"><span>C++ &amp; Data Structures (DSA)</span><span>[88%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+            <div class="skill-label"><span>Embedded C / ESP32</span><span>[70%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-label"><span>Assembly Language</span><span>[85%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+            <div class="skill-label"><span>Assembly Language</span><span>[64%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
           </div>
         </div>
 
         <div class="skill-card">
           <h4>SIGNALS &amp; DSP TOOLS</h4>
           <div class="skill-row">
-            <div class="skill-label"><span>MATLAB &amp; GUI Design</span><span>[90%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+            <div class="skill-label"><span>MATLAB &amp; GUI Design</span><span>[74%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:74%"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-label"><span>Signals &amp; Systems (Fourier)</span><span>[86%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+            <div class="skill-label"><span>Signals &amp; Systems (Fourier)</span><span>[66%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:66%"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-label"><span>NI SPEEDY-33 DSP (Active)</span><span>[75%]</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+            <div class="skill-label"><span>NI SPEEDY-33 DSP (Learning)</span><span>[45%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div>
           </div>
         </div>
       </div>
@@ -446,9 +454,10 @@
 const canvas = document.getElementById('worldCanvas');
 const ctx = canvas.getContext('2d', { alpha: false });
 
-const GITHUB_URL = "https://github.com/mohammadjamil2289";
+const MY_GITHUB = "https://github.com/mohammadjamil2289";
+const MY_LINKEDIN = "https://www.linkedin.com/in/mohammad-jamil-558bba34a?utm_source=share_via&utm_content=profile&utm_medium=member_android";
 
-// Pure Mini Projects Inside the Interactive World (No PROJ_01 labels, no Skills node)
+// Pure Mini Projects with Accurate Specs & Partner Links
 const miniProjects = [
   {
     id: 0,
@@ -457,7 +466,10 @@ const miniProjects = [
     sub: "7-SEG DISPLAY",
     title: "4-BIT ADDER & SUBTRACTOR WITH 7-SEGMENT DISPLAY",
     domain: "Digital Logic Design (DLD)",
-    repo: GITHUB_URL,
+    collab: "",
+    links: [
+      { label: "MY GITHUB >", url: MY_GITHUB }
+    ],
     tags: ["74xx TTL ICs", "4-Bit Binary Adder", "2's Complement Subtractor", "7-Segment Decoder", "Combinational Logic"],
     desc: "Hardware arithmetic circuit constructed using discrete 74-series TTL integrated circuits. Takes two 4-bit binary inputs, performs addition or 2's-complement subtraction via a mode-select control line, and drives a 7-segment display decoder to render results in real time without any microcontroller.",
     visited: false
@@ -465,13 +477,17 @@ const miniProjects = [
   {
     id: 1,
     x: 590,
-    name: "5-STAGE MIPS",
-    sub: "PIPELINED CPU",
-    title: "5-STAGE PIPELINED MIPS PROCESSOR",
+    name: "SINGLE-CYCLE MIPS",
+    sub: "VERILOG CPU",
+    title: "SINGLE-CYCLE MIPS PROCESSOR IN VERILOG",
     domain: "Computer Organization & Architecture",
-    repo: GITHUB_URL,
-    tags: ["Verilog HDL", "Assembly", "Hazard Detection", "Data Forwarding", "GTKWave"],
-    desc: "Designed and simulated a 32-bit 5-stage pipelined MIPS processor (IF, ID, EX, MEM, WB) in Verilog HDL. Engineered dedicated Data Forwarding, Stall Control, and Hazard Detection units to resolve data and control hazards across instruction streams.",
+    collab: "TEAM BUILD // Co-developed with group partner (Repository hosted on partner's GitHub).",
+    links: [
+      { label: "PROJECT REPO (PARTNER) >", url: "https://github.com/haroonhaider4414-create/Mips-single-cycle-CPU" },
+      { label: "MY GITHUB >", url: MY_GITHUB }
+    ],
+    tags: ["Verilog HDL", "Single-Cycle Datapath", "ALU & Control Unit", "Instruction Fetch/Decode", "Assembly"],
+    desc: "Designed and simulated a 32-bit Single-Cycle MIPS CPU in Verilog HDL. Implemented the complete datapath including Program Counter, Instruction Memory, Register File, ALU, Data Memory, and Main/ALU Control units executing R-type, I-type, and branch instructions within a single clock cycle.",
     visited: false
   },
   {
@@ -481,9 +497,13 @@ const miniProjects = [
     sub: "SIGNALS & FFT",
     title: "INTERACTIVE MATLAB SIGNALS & SYSTEMS GUI",
     domain: "Signals & Systems",
-    repo: GITHUB_URL,
+    collab: "TEAM BUILD // Co-developed with group partner (Showcase hosted on partner's LinkedIn).",
+    links: [
+      { label: "LINKEDIN DEMO POST >", url: "https://lnkd.in/p/d4U7zTKF" },
+      { label: "MY LINKEDIN >", url: MY_LINKEDIN }
+    ],
     tags: ["MATLAB", "GUI Development", "Fourier Series & Transform", "Signal Properties"],
-    desc: "Interactive graphical user interface built in MATLAB for continuous- and discrete-time signal processing. Performs time-shifting, scaling, convolution, system linearity/time-invariance verification, Fourier Series synthesis, and frequency-domain Fourier Transforms.",
+    desc: "Interactive graphical user interface built in MATLAB for continuous- and discrete-time signal analysis. Performs time-shifting, scaling, convolution, system property verification, Fourier Series synthesis, and frequency-domain Fourier Transforms.",
     visited: false
   },
   {
@@ -493,7 +513,10 @@ const miniProjects = [
     sub: "AUTONOMOUS BOT",
     title: "ESP-BASED LINE TRACKING ROBOT",
     domain: "Microprocessor & Interfacing",
-    repo: GITHUB_URL,
+    collab: "",
+    links: [
+      { label: "MY GITHUB >", url: MY_GITHUB }
+    ],
     tags: ["ESP Microcontroller", "Embedded C", "IR Sensor Array", "PWM Motor Control"],
     desc: "Autonomous line-following robotic vehicle powered by an ESP microcontroller. Interfaces multi-channel infrared reflectance sensors with H-bridge motor drivers using real-time Embedded C feedback loops and PWM speed modulation.",
     visited: false
@@ -502,12 +525,15 @@ const miniProjects = [
     id: 4,
     x: 1640,
     name: "SPEEDY-33 DSP",
-    sub: "REAL-TIME DSP",
+    sub: "UPCOMING DSP",
     title: "NI SPEEDY-33 DIGITAL SIGNAL PROCESSING",
     domain: "Digital Signal Processing (Upcoming / In-Progress)",
-    repo: GITHUB_URL,
+    collab: "",
+    links: [
+      { label: "MY GITHUB >", url: MY_GITHUB }
+    ],
     tags: ["NI SPEEDY-33", "DSP Hardware", "FIR/IIR Filters", "Embedded C"],
-    desc: "Real-time Digital Signal Processing implementation on the NI SPEEDY-33 DSP board, focused on live signal acquisition, digital filtering, and spectral analysis directly on dedicated DSP hardware.",
+    desc: "Upcoming Digital Signal Processing hardware project on the NI SPEEDY-33 DSP board, focused on live signal acquisition, digital filtering, and spectral analysis directly on dedicated DSP hardware.",
     visited: false
   }
 ];
@@ -548,7 +574,7 @@ const dataPackets = Array.from({ length: 12 }, (_, i) => ({
 
 const keys = {};
 
-// View Switcher (Mini Projects Game vs Dedicated Skills & Bio Screen)
+// View Switcher
 function switchView(view) {
   currentView = view;
   const gameView = document.getElementById('game-view');
@@ -632,7 +658,7 @@ canvas.addEventListener('click', (e) => {
   const rect = canvas.getBoundingClientRect();
   const clickX = e.clientX - rect.left + cameraX;
   for (const proj of miniProjects) {
-    if (Math.abs(clickX - proj.x) < 62) {
+    if (Math.abs(clickX - proj.x) < 66) {
       openModal(proj.id);
       break;
     }
@@ -646,15 +672,23 @@ function openModal(id) {
   proj.visited = true;
 
   document.getElementById('modal-title').innerText = `MINI PROJECT // ${proj.name}`;
-  document.getElementById('modal-repo-link').href = proj.repo;
 
+  const collabHtml = proj.collab ? `<div class="collab-note">${proj.collab}</div>` : '';
   const tagsHtml = proj.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
   document.getElementById('modal-content').innerHTML = `
     <h3>${proj.title}</h3>
-    <p style="color: #9eff9e; margin-bottom: 10px;">> DOMAIN: ${proj.domain}</p>
+    <p style="color: #9eff9e; margin-bottom: 8px;">> DOMAIN: ${proj.domain}</p>
+    ${collabHtml}
     <p>${proj.desc}</p>
     <div class="tag-list">${tagsHtml}</div>
   `;
+
+  const footerLinksHtml = proj.links.map(l =>
+    `<a href="${l.url}" target="_blank" class="btn">${l.label}</a>`
+  ).join('');
+  document.getElementById('modal-footer-links').innerHTML = footerLinksHtml;
+
   document.getElementById('modal-overlay').style.display = 'flex';
 }
 
@@ -706,7 +740,7 @@ function drawSkyAndZoneBanner() {
   }
   ctx.stroke();
 
-  // Main Zone Banner ("MINI PROJECTS // HARDWARE & EMBEDDED LAB")
+  // Main Zone Banner
   const visitedCount = miniProjects.filter(p => p.visited).length;
   ctx.fillStyle = '#196619';
   ctx.font = '10px "Press Start 2P", monospace';
@@ -716,7 +750,7 @@ function drawSkyAndZoneBanner() {
   // Background Circuit Silos
   ctx.fillStyle = '#123812';
   ctx.font = '16px "VT323", monospace';
-  const labels = ["74LS83_ADDER", "MIPS_PIPELINE", "FOURIER_GUI", "ESP_ROBOT", "SPEEDY_33"];
+  const labels = ["74LS83_ADDER", "MIPS_SINGLE", "FOURIER_GUI", "ESP_ROBOT", "SPEEDY_33"];
   for (let i = 0; i < 10; i++) {
     const bx = i * 210 - (cameraX * 0.55);
     if (bx > -120 && bx < canvas.width + 120) {
@@ -764,10 +798,10 @@ function drawMiniProjects() {
 
   miniProjects.forEach((proj, idx) => {
     const screenX = proj.x - cameraX;
-    if (screenX < -150 || screenX > canvas.width + 150) return;
+    if (screenX < -160 || screenX > canvas.width + 160) return;
 
     const isNear = activeProject && activeProject.id === proj.id;
-    const boxW = 122;
+    const boxW = 136;
     const boxH = 84;
     const boxX = screenX - boxW / 2;
     const boxY = groundY - boxH;
@@ -799,7 +833,7 @@ function drawMiniProjects() {
       ctx.fillRect(boxX + boxW, boxY + p, 9, 4);
     }
 
-    // Project Title Directly on Chip (No PROJ_01)
+    // Project Title Directly on Chip
     ctx.fillStyle = proj.visited ? '#9eff9e' : '#33ff33';
     ctx.font = '8px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
@@ -908,7 +942,7 @@ function update() {
 
       activeProject = null;
       for (const proj of miniProjects) {
-        if (Math.abs((player.x + player.width / 2) - proj.x) < 72) {
+        if (Math.abs((player.x + player.width / 2) - proj.x) < 76) {
           activeProject = proj;
           break;
         }
