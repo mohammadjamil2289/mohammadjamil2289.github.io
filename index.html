@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>M. Hassan Jamil | Computer Engineering Portfolio</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 
   :root {
-    --bg: #0b0e0b;
+    --bg: #070b07;
     --fg: #33ff33;
-    --dim: #197a19;
-    --highlight: #b8ffb8;
-    --scanline: rgba(0, 0, 0, 0.35);
+    --dim: #145214;
+    --highlight: #c8ffc8;
+    --scanline: rgba(0, 0, 0, 0.32);
   }
 
   * {
@@ -20,70 +20,93 @@
     margin: 0;
     padding: 0;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: #030403;
+    background-color: #020302;
     color: var(--fg);
     font-family: 'VT323', monospace;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    height: 100dvh;
     overflow: hidden;
   }
 
-  /* CRT Monitor Frame */
   .crt-container {
     width: 100vw;
-    max-width: 960px;
-    height: 100vh;
-    max-height: 680px;
+    max-width: 1040px;
+    height: 100dvh;
+    max-height: 740px;
     background-color: var(--bg);
-    border: 4px solid var(--fg);
-    box-shadow: 0 0 25px rgba(51, 255, 51, 0.25), inset 0 0 40px rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--fg);
+    box-shadow: 0 0 25px rgba(51, 255, 51, 0.2), inset 0 0 35px rgba(0, 0, 0, 0.9);
     position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  /* CRT Scanline & Flicker Overlay */
   .crt-container::before {
-    content: " ";
-    display: block;
+    content: "";
     position: absolute;
-    top: 0; left: 0; bottom: 0; right: 0;
-    background: linear-gradient(var(--scanline) 50%, rgba(0, 0, 0, 0) 50%);
+    inset: 0;
+    background: linear-gradient(var(--scanline) 50%, transparent 50%);
     background-size: 100% 4px;
     z-index: 50;
     pointer-events: none;
   }
 
-  /* Header Bar */
+  /* Top Bar */
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 20px;
+    padding: 8px 12px;
     border-bottom: 2px solid var(--fg);
     font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
-    background: #070a07;
-    z-index: 10;
+    font-size: 9px;
+    background: #050805;
+    z-index: 15;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
-  .status-badge {
+  .nav-tabs {
     display: flex;
-    gap: 15px;
+    gap: 6px;
   }
 
-  /* Main Game Viewport */
-  #game-viewport {
+  .tab-btn {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--fg);
+    padding: 5px 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  /* Main Viewport Container */
+  #main-stage {
     flex: 1;
     position: relative;
     width: 100%;
     overflow: hidden;
+  }
+
+  /* View 1: Game World */
+  #game-view {
+    width: 100%;
+    height: 100%;
+    position: relative;
   }
 
   canvas {
@@ -92,59 +115,151 @@
     height: 100%;
   }
 
-  /* Controls Footer */
+  /* View 2: Dedicated Skills & Specs Terminal (Separate from Game Nodes) */
+  #skills-view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 18px 20px;
+    background: radial-gradient(circle at top, #0c170c 0%, #070b07 80%);
+  }
+
+  .spec-header {
+    border-bottom: 2px dashed var(--dim);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .spec-header h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: var(--highlight);
+    line-height: 1.5;
+  }
+
+  .spec-header p {
+    font-size: 20px;
+    color: #9eff9e;
+    margin-top: 4px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .skill-card {
+    border: 2px solid var(--fg);
+    background: rgba(51, 255, 51, 0.04);
+    padding: 12px 14px;
+  }
+
+  .skill-card h4 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--highlight);
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--dim);
+    padding-bottom: 6px;
+  }
+
+  .skill-row {
+    margin-bottom: 8px;
+    font-size: 19px;
+  }
+
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    border: 1px solid var(--fg);
+    background: #040804;
+    padding: 1px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--fg);
+  }
+
+  .connect-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 2px dashed var(--dim);
+  }
+
+  /* Footer Controls */
   footer {
-    padding: 10px 20px;
+    padding: 8px 12px;
     border-top: 2px solid var(--fg);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 20px;
-    background: #070a07;
-    z-index: 10;
+    background: #050805;
+    z-index: 15;
+    gap: 6px;
   }
 
-  .mobile-controls {
-    display: none;
-    gap: 10px;
+  .desktop-hint {
+    font-size: 18px;
+    color: var(--highlight);
+  }
+
+  .controls-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .btn {
     background: var(--bg);
     color: var(--fg);
     border: 2px solid var(--fg);
-    padding: 6px 14px;
+    padding: 8px 11px;
     font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
+    font-size: 9px;
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .btn:hover, .btn:active {
+  .btn:active, .btn.active-key {
     background: var(--fg);
     color: var(--bg);
   }
 
-  /* Modal Window (Retro Terminal) */
+  /* Project Modal Window */
   #modal-overlay {
     display: none;
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.82);
+    inset: 0;
+    background: rgba(0, 0, 0, 0.86);
     z-index: 40;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 14px;
   }
 
   .modal-box {
     background: var(--bg);
     border: 3px solid var(--fg);
-    box-shadow: 0 0 20px rgba(51, 255, 51, 0.4);
+    box-shadow: 0 0 20px rgba(51, 255, 51, 0.35);
     width: 100%;
-    max-width: 650px;
-    max-height: 85%;
+    max-width: 660px;
+    max-height: 88%;
     display: flex;
     flex-direction: column;
   }
@@ -152,12 +267,13 @@
   .modal-header {
     background: var(--fg);
     color: var(--bg);
-    padding: 8px 14px;
+    padding: 8px 12px;
     font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
+    font-size: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
 
   .modal-close {
@@ -165,52 +281,54 @@
     color: var(--fg);
     border: none;
     font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    padding: 4px 8px;
+    font-size: 9px;
+    padding: 5px 8px;
     cursor: pointer;
   }
 
   .modal-body {
-    padding: 20px;
+    padding: 16px;
     overflow-y: auto;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.4;
   }
 
   .modal-body h3 {
     font-family: 'Press Start 2P', monospace;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--highlight);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     line-height: 1.5;
   }
 
   .tag-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 14px 0;
+    gap: 6px;
+    margin-top: 12px;
   }
 
   .tag {
     border: 1px solid var(--fg);
-    padding: 2px 8px;
-    font-size: 18px;
+    padding: 2px 7px;
+    font-size: 17px;
     background: rgba(51, 255, 51, 0.08);
   }
 
   .modal-footer {
-    padding: 12px 20px;
+    padding: 10px 14px;
     border-top: 1px dashed var(--dim);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   @media (max-width: 768px) {
-    header { font-size: 8px; padding: 10px; }
+    header { font-size: 8px; padding: 8px; }
     .desktop-hint { display: none; }
-    .mobile-controls { display: flex; }
+    footer { justify-content: center; }
+    .btn { padding: 10px 10px; font-size: 8px; }
   }
 </style>
 </head>
@@ -218,161 +336,265 @@
 
 <div class="crt-container">
   <header>
-    <div>SYS://M_HASSAN_JAMIL</div>
-    <div class="status-badge">
-      <span>INST: IIUI [BSCE]</span>
-      <span id="visited-count">NODES: 0/6</span>
+    <div>M.HASSAN // IIUI</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-world" onclick="switchView('world')">MINI PROJECTS</button>
+      <button class="tab-btn" id="tab-skills" onclick="switchView('skills')">SKILLS &amp; BIO</button>
+      <a href="https://github.com/mohammadjamil2289" target="_blank" class="tab-btn">GITHUB</a>
+      <a href="https://www.linkedin.com/in/mohammad-jamil-558bba34a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="tab-btn">IN</a>
     </div>
   </header>
 
-  <div id="game-viewport">
-    <canvas id="worldCanvas"></canvas>
+  <div id="main-stage">
+    <!-- VIEW 1: INTERACTIVE MINI PROJECTS ZONE -->
+    <div id="game-view">
+      <canvas id="worldCanvas"></canvas>
 
-    <!-- Terminal Modal -->
-    <div id="modal-overlay">
-      <div class="modal-box">
-        <div class="modal-header">
-          <span id="modal-title">NODE_INFO.EXE</span>
-          <button class="modal-close" onclick="closeModal()">[ESC / X]</button>
+      <!-- Project Details Modal -->
+      <div id="modal-overlay">
+        <div class="modal-box">
+          <div class="modal-header">
+            <span id="modal-title">MINI_PROJECT // SPEC</span>
+            <button class="modal-close" onclick="closeModal()">[X]</button>
+          </div>
+          <div class="modal-body" id="modal-content"></div>
+          <div class="modal-footer">
+            <a href="https://www.linkedin.com/in/mohammad-jamil-558bba34a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn">LINKEDIN &gt;</a>
+            <a id="modal-repo-link" href="https://github.com/mohammadjamil2289" target="_blank" class="btn">GITHUB REPO &gt;</a>
+          </div>
         </div>
-        <div class="modal-body" id="modal-content"></div>
-        <div class="modal-footer">
-          <span style="font-size: 18px; color: var(--highlight);">STATUS: VERIFIED_BUILD</span>
-          <a id="modal-repo-link" href="https://github.com" target="_blank" class="btn">VIEW ON GITHUB &gt;</a>
+      </div>
+    </div>
+
+    <!-- VIEW 2: SEPARATE ENGINEER SKILLS & PROFILE TERMINAL -->
+    <div id="skills-view">
+      <div class="spec-header">
+        <h2>MOHAMMAD HASSAN JAMIL</h2>
+        <p>&gt; BS Computer Engineering — International Islamic University Islamabad (IIUI)</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>HARDWARE &amp; DIGITAL DESIGN</h4>
+          <div class="skill-row">
+            <div class="skill-label"><span>Verilog HDL</span><span>[90%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Computer Architecture / MIPS</span><span>[88%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Digital Logic &amp; TTL ICs</span><span>[92%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+          </div>
         </div>
+
+        <div class="skill-card">
+          <h4>PROGRAMMING &amp; EMBEDDED</h4>
+          <div class="skill-row">
+            <div class="skill-label"><span>Embedded C / ESP32</span><span>[90%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>C++ &amp; Data Structures (DSA)</span><span>[88%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Assembly Language</span><span>[85%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4>SIGNALS &amp; DSP TOOLS</h4>
+          <div class="skill-row">
+            <div class="skill-label"><span>MATLAB &amp; GUI Design</span><span>[90%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>Signals &amp; Systems (Fourier)</span><span>[86%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-label"><span>NI SPEEDY-33 DSP (Active)</span><span>[75%]</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connect-bar">
+        <button class="btn" onclick="switchView('world')">&lt; BACK TO MINI PROJECTS</button>
+        <a href="https://github.com/mohammadjamil2289" target="_blank" class="btn">GITHUB PROFILE &gt;</a>
+        <a href="https://www.linkedin.com/in/mohammad-jamil-558bba34a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn">LINKEDIN PROFILE &gt;</a>
       </div>
     </div>
   </div>
 
-  <footer>
-    <div class="desktop-hint">[A / D] or [LEFT / RIGHT] Move &nbsp;|&nbsp; [E / ENTER] Inspect Node</div>
-    <div class="mobile-controls">
+  <footer id="game-footer">
+    <div class="desktop-hint">[A/D] Move | [SPACE] Jump | [E] Inspect Mini Project</div>
+    <div class="controls-group">
       <button class="btn" id="btn-left">&lt; LEFT</button>
       <button class="btn" id="btn-right">RIGHT &gt;</button>
+      <button class="btn" id="btn-jump">JUMP</button>
       <button class="btn" id="btn-interact">INSPECT</button>
-    </div>
-    <div>
-      <button class="btn" onclick="openModal(5)">SKILLS &amp; BIO</button>
     </div>
   </footer>
 </div>
 
 <script>
 const canvas = document.getElementById('worldCanvas');
-const ctx = canvas.getContext('2d');
+const ctx = canvas.getContext('2d', { alpha: false });
 
-// Portfolio Nodes Data (Customize your GitHub links here!)
-const nodes = [
+const GITHUB_URL = "https://github.com/mohammadjamil2289";
+
+// Pure Mini Projects Inside the Interactive World (No PROJ_01 labels, no Skills node)
+const miniProjects = [
   {
     id: 0,
     x: 240,
-    code: "PROJ_01",
-    shortTitle: "4-BIT IC ALU",
-    title: "DIGITAL LOGIC: BIT CALCULATOR USING ICs",
-    course: "Digital Logic Design (DLD)",
-    repo: "https://github.com/yourusername/ic-bit-calculator",
-    tags: ["74xx TTL ICs", "Logic Gates", "Adders/Subtractors", "Breadboard Prototyping"],
-    desc: "Hardware-level binary calculator constructed from scratch using discrete 74-series TTL Integrated Circuits. Implemented full adders, multiplexers, and 7-segment display decoders without microcontrollers to perform real-time arithmetic operations.",
+    name: "4-BIT IC ADDER",
+    sub: "7-SEG DISPLAY",
+    title: "4-BIT ADDER & SUBTRACTOR WITH 7-SEGMENT DISPLAY",
+    domain: "Digital Logic Design (DLD)",
+    repo: GITHUB_URL,
+    tags: ["74xx TTL ICs", "4-Bit Binary Adder", "2's Complement Subtractor", "7-Segment Decoder", "Combinational Logic"],
+    desc: "Hardware arithmetic circuit constructed using discrete 74-series TTL integrated circuits. Takes two 4-bit binary inputs, performs addition or 2's-complement subtraction via a mode-select control line, and drives a 7-segment display decoder to render results in real time without any microcontroller.",
     visited: false
   },
   {
     id: 1,
-    x: 540,
-    code: "PROJ_02",
-    shortTitle: "5-STAGE MIPS CPU",
-    title: "COMPUTER ARCHITECTURE: 5-STAGE PIPELINED PROCESSOR",
-    course: "Computer Organization & Architecture",
-    repo: "https://github.com/yourusername/mips-5stage-pipeline",
+    x: 590,
+    name: "5-STAGE MIPS",
+    sub: "PIPELINED CPU",
+    title: "5-STAGE PIPELINED MIPS PROCESSOR",
+    domain: "Computer Organization & Architecture",
+    repo: GITHUB_URL,
     tags: ["Verilog HDL", "Assembly", "Hazard Detection", "Data Forwarding", "GTKWave"],
-    desc: "Designed and simulated a 32-bit 5-stage pipelined MIPS processor (IF, ID, EX, MEM, WB) in Verilog. Engineered dedicated Hazard Detection, Stall Control, and Forwarding units to resolve data and control hazards across instruction streams.",
+    desc: "Designed and simulated a 32-bit 5-stage pipelined MIPS processor (IF, ID, EX, MEM, WB) in Verilog HDL. Engineered dedicated Data Forwarding, Stall Control, and Hazard Detection units to resolve data and control hazards across instruction streams.",
     visited: false
   },
   {
     id: 2,
-    x: 840,
-    code: "PROJ_03",
-    shortTitle: "MATLAB DSP GUI",
-    title: "SIGNALS & SYSTEMS: INTERACTIVE MATLAB ANALYZER",
-    course: "Signals & Systems",
-    repo: "https://github.com/yourusername/matlab-signals-gui",
-    tags: ["MATLAB", "GUI Design", "Fourier Series & Transform", "Signal Operations"],
-    desc: "Built an interactive GUI application in MATLAB for continuous- and discrete-time signal analysis. Supports time-scaling, shifting, convolution, system linearity/time-invariance verification, Fourier Series synthesis, and frequency-domain Fourier Transform visualization.",
+    x: 940,
+    name: "MATLAB GUI",
+    sub: "SIGNALS & FFT",
+    title: "INTERACTIVE MATLAB SIGNALS & SYSTEMS GUI",
+    domain: "Signals & Systems",
+    repo: GITHUB_URL,
+    tags: ["MATLAB", "GUI Development", "Fourier Series & Transform", "Signal Properties"],
+    desc: "Interactive graphical user interface built in MATLAB for continuous- and discrete-time signal processing. Performs time-shifting, scaling, convolution, system linearity/time-invariance verification, Fourier Series synthesis, and frequency-domain Fourier Transforms.",
     visited: false
   },
   {
     id: 3,
-    x: 1140,
-    code: "PROJ_04",
-    shortTitle: "ESP LINE TRACKER",
-    title: "MICROPROCESSORS: ESP-BASED LINE TRACKING ROBOT",
-    course: "Microprocessor & Interfacing",
-    repo: "https://github.com/yourusername/esp-line-follower",
-    tags: ["ESP32 / Embedded C", "PWM Motor Control", "IR Sensor Array", "Hardware Interfacing"],
-    desc: "Autonomous line-following robotic vehicle powered by an ESP microcontroller. Interfaces multi-channel infrared reflectance sensors with H-bridge motor drivers using real-time embedded C feedback loops and PWM speed modulation.",
+    x: 1290,
+    name: "ESP LINE CAR",
+    sub: "AUTONOMOUS BOT",
+    title: "ESP-BASED LINE TRACKING ROBOT",
+    domain: "Microprocessor & Interfacing",
+    repo: GITHUB_URL,
+    tags: ["ESP Microcontroller", "Embedded C", "IR Sensor Array", "PWM Motor Control"],
+    desc: "Autonomous line-following robotic vehicle powered by an ESP microcontroller. Interfaces multi-channel infrared reflectance sensors with H-bridge motor drivers using real-time Embedded C feedback loops and PWM speed modulation.",
     visited: false
   },
   {
     id: 4,
-    x: 1440,
-    code: "PROJ_05",
-    shortTitle: "SPEEDY-33 DSP",
-    title: "DIGITAL SIGNAL PROCESSING: NI SPEEDY-33 IMPLEMENTATION",
-    course: "Digital Signal Processing (Upcoming / In-Progress)",
-    repo: "https://github.com/yourusername",
-    tags: ["NI SPEEDY-33", "DSP Hardware", "Real-Time Filtering", "Embedded C / LabVIEW"],
-    desc: "Developing real-time digital signal processing routines on the NI SPEEDY-33 DSP board. Focused on audio/signal acquisition, digital FIR/IIR filtering, and spectral processing directly on dedicated DSP hardware.",
-    visited: false
-  },
-  {
-    id: 5,
-    x: 1740,
-    code: "TERMINAL",
-    shortTitle: "SKILLS & GITHUB",
-    title: "ENGINEER PROFILE: MOHAMMAD HASSAN JAMIL",
-    course: "BS Computer Engineering — IIUI (Islamabad)",
-    repo: "https://github.com/yourusername",
-    tags: ["Verilog HDL", "Assembly", "Embedded C", "C++", "Data Structures (DSA)", "MATLAB", "ESP32 / Microcontrollers", "Digital Logic"],
-    desc: "Computer Engineering undergraduate at International Islamic University Islamabad (IIUI) focused on low-level hardware architecture, embedded systems, and digital signal processing. Connect on GitHub to inspect source repositories, schematics, and HDL testbenches.",
+    x: 1640,
+    name: "SPEEDY-33 DSP",
+    sub: "REAL-TIME DSP",
+    title: "NI SPEEDY-33 DIGITAL SIGNAL PROCESSING",
+    domain: "Digital Signal Processing (Upcoming / In-Progress)",
+    repo: GITHUB_URL,
+    tags: ["NI SPEEDY-33", "DSP Hardware", "FIR/IIR Filters", "Embedded C"],
+    desc: "Real-time Digital Signal Processing implementation on the NI SPEEDY-33 DSP board, focused on live signal acquisition, digital filtering, and spectral analysis directly on dedicated DSP hardware.",
     visited: false
   }
 ];
 
-// Game State
-const worldWidth = 2000;
+const worldWidth = 1880;
 let cameraX = 0;
+let currentView = 'world';
 let isModalOpen = false;
-let activeNode = null;
+let activeProject = null;
+let frameTick = 0;
 
 const player = {
-  x: 100,
+  x: 90,
   y: 0,
+  vy: 0,
   width: 28,
   height: 44,
   speed: 6,
+  jumpForce: -11.5,
+  gravity: 0.65,
+  grounded: true,
   vx: 0,
-  frame: 0,
   facing: 1
 };
 
+const stars = Array.from({ length: 26 }, (_, i) => ({
+  x: (i * 83) % worldWidth,
+  y: 25 + ((i * 47) % 130),
+  size: (i % 2) + 2,
+  speed: 0.25 + (i % 3) * 0.1
+}));
+
+const dataPackets = Array.from({ length: 12 }, (_, i) => ({
+  x: i * 160,
+  speed: 2.2 + (i % 3) * 0.8,
+  len: 14 + (i % 3) * 8
+}));
+
 const keys = {};
 
-// Resize Canvas
+// View Switcher (Mini Projects Game vs Dedicated Skills & Bio Screen)
+function switchView(view) {
+  currentView = view;
+  const gameView = document.getElementById('game-view');
+  const skillsView = document.getElementById('skills-view');
+  const footer = document.getElementById('game-footer');
+  const tabWorld = document.getElementById('tab-world');
+  const tabSkills = document.getElementById('tab-skills');
+
+  if (view === 'skills') {
+    closeModal();
+    gameView.style.display = 'none';
+    footer.style.display = 'none';
+    skillsView.style.display = 'block';
+    tabSkills.classList.add('active');
+    tabWorld.classList.remove('active');
+  } else {
+    skillsView.style.display = 'none';
+    gameView.style.display = 'block';
+    footer.style.display = 'flex';
+    tabWorld.classList.add('active');
+    tabSkills.classList.remove('active');
+    resize();
+  }
+}
+
 function resize() {
+  if (currentView !== 'world') return;
   const rect = canvas.parentElement.getBoundingClientRect();
   canvas.width = rect.width;
   canvas.height = rect.height;
-  player.y = canvas.height - 90 - player.height;
+  const groundY = canvas.height - 82;
+  if (player.grounded) player.y = groundY - player.height;
 }
 window.addEventListener('resize', resize);
 resize();
 
-// Input Listeners
+// Keyboard Controls
 window.addEventListener('keydown', (e) => {
-  keys[e.key.toLowerCase()] = true;
-  if (e.key === 'Escape' && isModalOpen) {
-    closeModal();
-  } else if ((e.key.toLowerCase() === 'e' || e.key === 'Enter') && !isModalOpen && activeNode !== null) {
-    openModal(activeNode.id);
+  if (currentView !== 'world') return;
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (e.key === 'Escape' && isModalOpen) closeModal();
+  if ((k === 'e' || e.key === 'Enter') && !isModalOpen && activeProject !== null) openModal(activeProject.id);
+  if ((k === ' ' || k === 'w' || e.key === 'ArrowUp') && !isModalOpen && player.grounded) {
+    player.vy = player.jumpForce;
+    player.grounded = false;
   }
 });
 
@@ -380,39 +602,59 @@ window.addEventListener('keyup', (e) => {
   keys[e.key.toLowerCase()] = false;
 });
 
-// Mobile Button Controls
-const bindTouch = (id, keyName) => {
+// Touch & Mouse Controls
+const bindHold = (id, keyName) => {
   const el = document.getElementById(id);
-  el.addEventListener('touchstart', (e) => { e.preventDefault(); keys[keyName] = true; });
-  el.addEventListener('touchend', (e) => { e.preventDefault(); keys[keyName] = false; });
-  el.addEventListener('mousedown', () => { keys[keyName] = true; });
-  el.addEventListener('mouseup', () => { keys[keyName] = false; });
+  const start = (e) => { e.preventDefault(); keys[keyName] = true; el.classList.add('active-key'); };
+  const end = (e) => { e.preventDefault(); keys[keyName] = false; el.classList.remove('active-key'); };
+  el.addEventListener('touchstart', start, { passive: false });
+  el.addEventListener('touchend', end, { passive: false });
+  el.addEventListener('mousedown', start);
+  el.addEventListener('mouseup', end);
+  el.addEventListener('mouseleave', end);
 };
-bindTouch('btn-left', 'a');
-bindTouch('btn-right', 'd');
-document.getElementById('btn-interact').addEventListener('click', () => {
-  if (!isModalOpen && activeNode !== null) openModal(activeNode.id);
+bindHold('btn-left', 'a');
+bindHold('btn-right', 'd');
+
+document.getElementById('btn-jump').addEventListener('click', () => {
+  if (!isModalOpen && player.grounded) {
+    player.vy = player.jumpForce;
+    player.grounded = false;
+  }
 });
 
-// Modal Logic
+document.getElementById('btn-interact').addEventListener('click', () => {
+  if (!isModalOpen && activeProject !== null) openModal(activeProject.id);
+});
+
+canvas.addEventListener('click', (e) => {
+  if (isModalOpen || currentView !== 'world') return;
+  const rect = canvas.getBoundingClientRect();
+  const clickX = e.clientX - rect.left + cameraX;
+  for (const proj of miniProjects) {
+    if (Math.abs(clickX - proj.x) < 62) {
+      openModal(proj.id);
+      break;
+    }
+  }
+});
+
 function openModal(id) {
-  const node = nodes[id];
-  if (!node) return;
+  const proj = miniProjects[id];
+  if (!proj) return;
   isModalOpen = true;
-  node.visited = true;
-  updateVisitedCounter();
+  proj.visited = true;
 
-  document.getElementById('modal-title').innerText = `${node.code} // ${node.shortTitle}`;
-  document.getElementById('modal-repo-link').href = node.repo;
+  document.getElementById('modal-title').innerText = `MINI PROJECT // ${proj.name}`;
+  document.getElementById('modal-repo-link').href = proj.repo;
 
-  const tagsHtml = node.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  const tagsHtml = proj.tags.map(t => `<span class="tag">${t}</span>`).join('');
   document.getElementById('modal-content').innerHTML = `
-    <h3>${node.title}</h3>
-    <p style="color: #9eff9e; margin-bottom: 12px;">> MODULE: ${node.course}</p>
-    <p>${node.desc}</p>
+    <h3>${proj.title}</h3>
+    <p style="color: #9eff9e; margin-bottom: 10px;">> DOMAIN: ${proj.domain}</p>
+    <p>${proj.desc}</p>
     <div class="tag-list">${tagsHtml}</div>
   `;
-
   document.getElementById('modal-overlay').style.display = 'flex';
 }
 
@@ -421,119 +663,164 @@ function closeModal() {
   document.getElementById('modal-overlay').style.display = 'none';
 }
 
-function updateVisitedCounter() {
-  const count = nodes.filter(n => n.visited).length;
-  document.getElementById('visited-count').innerText = `NODES: ${count}/${nodes.length}`;
-}
+function drawSkyAndZoneBanner() {
+  const groundY = canvas.height - 82;
 
-// Drawing Helpers (Retro Pixel Style)
-function drawBackground() {
-  ctx.fillStyle = '#0b0e0b';
+  ctx.fillStyle = '#070b07';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle PCB Grid Lines (Parallax)
-  ctx.strokeStyle = '#112211';
+  // Parallax PCB Grid
+  ctx.strokeStyle = '#0f220f';
   ctx.lineWidth = 1;
-  const gridSize = 40;
-  const offsetX = -(cameraX * 0.4) % gridSize;
-
-  for (let x = offsetX; x < canvas.width; x += gridSize) {
-    ctx.beginPath();
+  const grid = 44;
+  const ox = -(cameraX * 0.35) % grid;
+  ctx.beginPath();
+  for (let x = ox; x < canvas.width; x += grid) {
     ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height - 90);
-    ctx.stroke();
+    ctx.lineTo(x, groundY);
   }
-  for (let y = 0; y < canvas.height - 90; y += gridSize) {
-    ctx.beginPath();
+  for (let y = 0; y < groundY; y += grid) {
     ctx.moveTo(0, y);
     ctx.lineTo(canvas.width, y);
-    ctx.stroke();
+  }
+  ctx.stroke();
+
+  // Blinking Digital Nodes
+  for (let i = 0; i < stars.length; i++) {
+    const s = stars[i];
+    const sx = ((s.x - cameraX * s.speed) % canvas.width + canvas.width) % canvas.width;
+    const blink = ((frameTick + i * 11) % 60) < 42;
+    ctx.fillStyle = blink ? '#1f661f' : '#0d260d';
+    ctx.fillRect(sx, s.y, s.size, s.size);
   }
 
-  // Background Circuit Traces & Binary Decor
-  ctx.fillStyle = '#143314';
+  // Oscilloscope Signal Wave
+  const waveY = Math.min(115, groundY * 0.3);
+  ctx.strokeStyle = '#184d18';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 0; x < canvas.width; x += 8) {
+    const wy = waveY + Math.sin((x + frameTick * 3) * 0.035) * 15 + Math.cos((x - frameTick * 2) * 0.08) * 6;
+    if (x === 0) ctx.moveTo(x, wy);
+    else ctx.lineTo(x, wy);
+  }
+  ctx.stroke();
+
+  // Main Zone Banner ("MINI PROJECTS // HARDWARE & EMBEDDED LAB")
+  const visitedCount = miniProjects.filter(p => p.visited).length;
+  ctx.fillStyle = '#196619';
+  ctx.font = '10px "Press Start 2P", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(`SECTOR: MINI PROJECTS [${visitedCount}/${miniProjects.length} INSPECTED]`, 14, 24);
+
+  // Background Circuit Silos
+  ctx.fillStyle = '#123812';
   ctx.font = '16px "VT323", monospace';
-  const markers = ["0x00FF", "CLK_50MHz", "ALU_OUT", "UART_TX", "DSP_CORE", "IIUI_BCE", "10110010"];
-  for (let i = 0; i < 14; i++) {
-    const mx = (i * 180) - (cameraX * 0.6);
-    const my = 70 + (i % 3) * 65;
-    if (mx > -100 && mx < canvas.width + 100) {
-      ctx.fillText(markers[i % markers.length], mx, my);
+  const labels = ["74LS83_ADDER", "MIPS_PIPELINE", "FOURIER_GUI", "ESP_ROBOT", "SPEEDY_33"];
+  for (let i = 0; i < 10; i++) {
+    const bx = i * 210 - (cameraX * 0.55);
+    if (bx > -120 && bx < canvas.width + 120) {
+      const bh = 62 + (i % 3) * 26;
+      ctx.strokeStyle = '#0f2e0f';
+      ctx.strokeRect(bx, groundY - bh, 54, bh);
+      ctx.fillText(labels[i % labels.length], bx + 4, groundY - bh - 6);
     }
   }
 }
 
-function drawGround() {
-  const groundY = canvas.height - 90;
+function drawGroundAndBus() {
+  const groundY = canvas.height - 82;
 
-  // Main Bus Line
   ctx.fillStyle = '#33ff33';
   ctx.fillRect(0, groundY, canvas.width, 4);
 
-  // Ground Substrate
-  ctx.fillStyle = '#081208';
-  ctx.fillRect(0, groundY + 4, canvas.width, 86);
+  ctx.fillStyle = '#050c05';
+  ctx.fillRect(0, groundY + 4, canvas.width, 78);
 
-  // PCB Pins along ground
-  ctx.fillStyle = '#197a19';
-  const pinSpacing = 50;
-  const startPin = -(cameraX % pinSpacing);
-  for (let x = startPin; x < canvas.width; x += pinSpacing) {
+  // Data Pulses on Bus
+  ctx.fillStyle = '#b8ffb8';
+  for (let i = 0; i < dataPackets.length; i++) {
+    const p = dataPackets[i];
+    p.x = (p.x + p.speed) % worldWidth;
+    const screenPx = p.x - cameraX;
+    if (screenPx > -30 && screenPx < canvas.width + 30) {
+      ctx.fillRect(screenPx, groundY, p.len, 4);
+    }
+  }
+
+  // PCB Pins
+  ctx.fillStyle = '#176617';
+  const spacing = 48;
+  const startX = -(cameraX % spacing);
+  for (let x = startX; x < canvas.width; x += spacing) {
     ctx.fillRect(x, groundY + 12, 6, 14);
-    ctx.fillRect(x + 2, groundY + 26, 2, 20);
+    ctx.fillRect(x + 2, groundY + 26, 2, 16);
+    ctx.strokeRect(x - 1, groundY + 44, 8, 8);
   }
 }
 
-function drawNodes() {
-  const groundY = canvas.height - 90;
+function drawMiniProjects() {
+  const groundY = canvas.height - 82;
 
-  nodes.forEach(node => {
-    const screenX = node.x - cameraX;
+  miniProjects.forEach((proj, idx) => {
+    const screenX = proj.x - cameraX;
     if (screenX < -150 || screenX > canvas.width + 150) return;
 
-    const isNear = activeNode && activeNode.id === node.id;
-    const boxW = 90;
-    const boxH = 74;
+    const isNear = activeProject && activeProject.id === proj.id;
+    const boxW = 122;
+    const boxH = 84;
     const boxX = screenX - boxW / 2;
     const boxY = groundY - boxH;
 
-    // IC Chip / Terminal Pedestal
-    ctx.strokeStyle = isNear ? '#b8ffb8' : '#33ff33';
+    // Signal Antenna
+    const pulse = Math.sin(frameTick * 0.1 + idx) * 4;
+    ctx.strokeStyle = '#33ff33';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(screenX, boxY);
+    ctx.lineTo(screenX, boxY - 16);
+    ctx.stroke();
+
+    ctx.fillStyle = isNear ? '#b8ffb8' : '#33ff33';
+    ctx.fillRect(screenX - 3, boxY - 20 - pulse * 0.4, 6, 6);
+
+    // IC Chip Frame
+    ctx.strokeStyle = isNear ? '#c8ffc8' : '#33ff33';
     ctx.lineWidth = isNear ? 3 : 2;
-    ctx.fillStyle = isNear ? 'rgba(51, 255, 51, 0.16)' : '#0b0e0b';
+    ctx.fillStyle = isNear ? 'rgba(51, 255, 51, 0.18)' : '#070b07';
     ctx.fillRect(boxX, boxY, boxW, boxH);
     ctx.strokeRect(boxX, boxY, boxW, boxH);
 
-    // IC Pins on left & right of node
-    ctx.fillStyle = '#33ff33';
-    for (let p = 12; p < boxH - 8; p += 16) {
-      ctx.fillRect(boxX - 8, boxY + p, 8, 4);
-      ctx.fillRect(boxX + boxW, boxY + p, 8, 4);
+    // IC Pins
+    for (let p = 12; p < boxH - 10; p += 16) {
+      const activePin = ((Math.floor(frameTick / 12) + p + idx) % 3) === 0;
+      ctx.fillStyle = activePin ? '#b8ffb8' : '#1f7a1f';
+      ctx.fillRect(boxX - 9, boxY + p, 9, 4);
+      ctx.fillRect(boxX + boxW, boxY + p, 9, 4);
     }
 
-    // Node Label
-    ctx.fillStyle = node.visited ? '#197a19' : '#33ff33';
-    ctx.font = '10px "Press Start 2P", monospace';
+    // Project Title Directly on Chip (No PROJ_01)
+    ctx.fillStyle = proj.visited ? '#9eff9e' : '#33ff33';
+    ctx.font = '8px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(node.code, screenX, boxY + 24);
+    ctx.fillText(proj.name, screenX, boxY + 26);
 
-    ctx.fillStyle = '#b8ffb8';
-    ctx.font = '18px "VT323", monospace';
-    ctx.fillText(node.shortTitle, screenX, boxY + 46);
+    ctx.fillStyle = '#c8ffc8';
+    ctx.font = '16px "VT323", monospace';
+    ctx.fillText(proj.sub, screenX, boxY + 46);
 
-    // Status Indicator Dot
-    ctx.fillStyle = node.visited ? '#33ff33' : '#0b0e0b';
-    ctx.fillRect(screenX - 4, boxY + 56, 8, 8);
-    ctx.strokeRect(screenX - 4, boxY + 56, 8, 8);
+    // Status Bar
+    ctx.fillStyle = proj.visited ? '#33ff33' : '#145214';
+    ctx.fillRect(screenX - 20, boxY + 60, 40, 6);
 
-    // Floating Prompt when player is near
+    // Floating Prompt
     if (isNear && !isModalOpen) {
-      const bob = Math.sin(Date.now() / 180) * 4;
+      const bob = Math.sin(frameTick * 0.14) * 4;
       ctx.fillStyle = '#33ff33';
-      ctx.fillRect(screenX - 65, boxY - 38 + bob, 130, 24);
-      ctx.fillStyle = '#0b0e0b';
-      ctx.font = '10px "Press Start 2P", monospace';
-      ctx.fillText('[E] INSPECT', screenX, boxY - 22 + bob);
+      ctx.fillRect(screenX - 58, boxY - 48 + bob, 116, 22);
+      ctx.fillStyle = '#070b07';
+      ctx.font = '9px "Press Start 2P", monospace';
+      ctx.fillText('TAP / [E]', screenX, boxY - 33 + bob);
     }
   });
 }
@@ -542,71 +829,98 @@ function drawPlayer() {
   const screenX = player.x - cameraX;
   const y = player.y;
   const w = player.width;
-  const h = player.height;
 
-  ctx.fillStyle = '#33ff33';
-
-  // Retro Pixel Engineer Sprite
-  // Head / Visor
-  ctx.fillRect(screenX + 4, y, w - 8, 14);
-  ctx.fillStyle = '#0b0e0b';
-  if (player.facing === 1) {
-    ctx.fillRect(screenX + 14, y + 4, 8, 4);
-  } else {
-    ctx.fillRect(screenX + 6, y + 4, 8, 4);
+  if (!player.grounded) {
+    ctx.fillStyle = (frameTick % 4 < 2) ? '#c8ffc8' : '#33ff33';
+    ctx.fillRect(screenX + 8, y + 34, 12, 10 + (frameTick % 6));
   }
 
-  // Torso
+  ctx.fillStyle = '#33ff33';
+  ctx.fillRect(screenX + 4, y, w - 8, 14);
+  ctx.fillStyle = '#070b07';
+  ctx.fillRect(player.facing === 1 ? screenX + 14 : screenX + 6, y + 4, 8, 4);
+
   ctx.fillStyle = '#33ff33';
   ctx.fillRect(screenX + 2, y + 16, w - 4, 16);
-  // Chest detail
-  ctx.fillStyle = '#0b0e0b';
-  ctx.fillRect(screenX + 8, y + 20, w - 16, 6);
+  ctx.fillStyle = (frameTick % 30 < 15) ? '#070b07' : '#c8ffc8';
+  ctx.fillRect(screenX + 10, y + 20, 8, 6);
 
-  // Legs (Animated walk cycle)
   ctx.fillStyle = '#33ff33';
-  const walkOffset = player.vx !== 0 ? Math.sin(Date.now() / 90) * 4 : 0;
-  ctx.fillRect(screenX + 4, y + 32, 7, 12 + walkOffset);
-  ctx.fillRect(screenX + w - 11, y + 32, 7, 12 - walkOffset);
+  const walk = (player.vx !== 0 && player.grounded) ? Math.sin(frameTick * 0.35) * 4 : 0;
+  ctx.fillRect(screenX + 4, y + 32, 7, 12 + walk);
+  ctx.fillRect(screenX + w - 11, y + 32, 7, 12 - walk);
 }
 
-// Main Loop
+function drawMiniMap() {
+  const mapW = Math.min(150, canvas.width * 0.32);
+  const mapX = canvas.width - mapW - 12;
+  const mapY = 12;
+
+  ctx.fillStyle = 'rgba(7, 11, 7, 0.85)';
+  ctx.fillRect(mapX, mapY, mapW, 14);
+  ctx.strokeStyle = '#1f7a1f';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(mapX, mapY, mapW, 14);
+
+  miniProjects.forEach(p => {
+    const nx = mapX + (p.x / worldWidth) * mapW;
+    ctx.fillStyle = p.visited ? '#33ff33' : '#196619';
+    ctx.fillRect(nx - 2, mapY + 4, 4, 6);
+  });
+
+  const px = mapX + (player.x / worldWidth) * mapW;
+  ctx.fillStyle = '#c8ffc8';
+  ctx.fillRect(px - 2, mapY + 2, 4, 10);
+}
+
 function update() {
-  if (!isModalOpen) {
-    player.vx = 0;
-    if (keys['a'] || keys['arrowleft']) {
-      player.vx = -player.speed;
-      player.facing = -1;
-    }
-    if (keys['d'] || keys['arrowright']) {
-      player.vx = player.speed;
-      player.facing = 1;
-    }
+  if (currentView === 'world') {
+    frameTick++;
+    const groundY = canvas.height - 82;
 
-    player.x += player.vx;
-    if (player.x < 30) player.x = 30;
-    if (player.x > worldWidth - 60) player.x = worldWidth - 60;
+    if (!isModalOpen) {
+      player.vx = 0;
+      if (keys['a'] || keys['arrowleft']) {
+        player.vx = -player.speed;
+        player.facing = -1;
+      }
+      if (keys['d'] || keys['arrowright']) {
+        player.vx = player.speed;
+        player.facing = 1;
+      }
 
-    // Smooth Camera Follow
-    const targetCam = player.x - canvas.width * 0.35;
-    cameraX += (targetCam - cameraX) * 0.12;
-    if (cameraX < 0) cameraX = 0;
-    if (cameraX > worldWidth - canvas.width) cameraX = Math.max(0, worldWidth - canvas.width);
+      player.x += player.vx;
+      if (player.x < 24) player.x = 24;
+      if (player.x > worldWidth - 50) player.x = worldWidth - 50;
 
-    // Check Proximity to Nodes
-    activeNode = null;
-    for (const node of nodes) {
-      if (Math.abs((player.x + player.width / 2) - node.x) < 65) {
-        activeNode = node;
-        break;
+      player.vy += player.gravity;
+      player.y += player.vy;
+      if (player.y >= groundY - player.height) {
+        player.y = groundY - player.height;
+        player.vy = 0;
+        player.grounded = true;
+      }
+
+      const targetCam = player.x - canvas.width * 0.35;
+      cameraX += (targetCam - cameraX) * 0.14;
+      if (cameraX < 0) cameraX = 0;
+      if (cameraX > worldWidth - canvas.width) cameraX = Math.max(0, worldWidth - canvas.width);
+
+      activeProject = null;
+      for (const proj of miniProjects) {
+        if (Math.abs((player.x + player.width / 2) - proj.x) < 72) {
+          activeProject = proj;
+          break;
+        }
       }
     }
-  }
 
-  drawBackground();
-  drawGround();
-  drawNodes();
-  drawPlayer();
+    drawSkyAndZoneBanner();
+    drawGroundAndBus();
+    drawMiniProjects();
+    drawPlayer();
+    drawMiniMap();
+  }
 
   requestAnimationFrame(update);
 }
